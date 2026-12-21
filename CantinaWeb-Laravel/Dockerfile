@@ -34,16 +34,20 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 # Habilitar mod_rewrite (Laravel lo requiere)
 RUN a2enmod rewrite
 
-# Copiar el código de Laravel
+# Copiar el código de Laravel (incluye un .env si lo hay en el contexto)
 COPY . /var/www/html
 
-COPY .env /var/www/html/.env
+# Para desplegar desde el repo (donde .env no se versiona), si no existe .env
+# se crea a partir de .env.example. El docker-compose sobrescribe DB/APP_URL.
+RUN if [ ! -f /var/www/html/.env ]; then \
+        cp /var/www/html/.env.example /var/www/html/.env; \
+    fi
 
 # Instalar dependencias de Composer
 RUN composer install --no-dev --optimize-autoloader
 
-# Generar APP_KEY
-RUN php artisan key:generate
+# Generar APP_KEY solo si el .env no tiene una clave
+RUN grep -qE '^APP_KEY=.+' /var/www/html/.env || php artisan key:generate --force
 
 # Establecer permisos adecuados
 RUN chown -R www-data:www-data /var/www/html \

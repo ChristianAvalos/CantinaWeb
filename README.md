@@ -18,6 +18,13 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
+El `.env` de la raíz (CantinaWeb) es solo para `docker compose` (puertos,
+rutas y credenciales de la base). El backend **no requiere** que crees
+`CantinaWeb-Laravel/.env` en el servidor: si falta, la imagen lo genera a
+partir de `CantinaWeb-Laravel/.env.example` y crea un `APP_KEY` en el build.
+Si necesitás configuración propia de Laravel (mail, `APP_KEY` fija, etc.),
+creá ese archivo manualmente y se respetará al reconstruir.
+
 Servicios publicados por defecto:
 
 | Servicio | Puerto host | Contenedor |
