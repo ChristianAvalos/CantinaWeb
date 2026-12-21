@@ -29,7 +29,7 @@ const claseEstado = (estado) => {
 const PAGO_INICIAL = { monto: '', id_forma_pago: '', referencia: '', descripcion: '' };
 
 export default function PortalFamilia() {
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
 
     const [alumnos, setAlumnos] = useState([]);

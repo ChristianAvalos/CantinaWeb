@@ -2,7 +2,7 @@ import clienteAxios from "../config/axios";
 
 export const obtenerTransacciones = async (page = 1, search = '', mes = '', tipo = '', filtros = {}) => {
     try {
-        const token = localStorage.getItem('AUTH_TOKEN');
+        const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
         const params = new URLSearchParams();
 
@@ -42,7 +42,7 @@ export const obtenerTransacciones = async (page = 1, search = '', mes = '', tipo
 export const obtenerTransaccionesDetalle = async (page = 1,search = '',id_transaccion='') => {
     try {
         // Obtener el token de autenticación
-        const token = localStorage.getItem('AUTH_TOKEN'); 
+        const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN'); 
         
         
         // Realizar la solicitud a la API

@@ -14,7 +14,7 @@ const useAuthPermisos = () => {
 
     useEffect(() => {
         const fetchPermissions = async () => {
-            const token = localStorage.getItem('AUTH_TOKEN');
+            const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
             if (!token) {
                 setPermissions([]);
                 setIsAdmin(false);
@@ -42,8 +42,8 @@ const useAuthPermisos = () => {
                 }
             } catch (error) {
                 if (isUnauthorizedError(error)) {
-                    localStorage.removeItem('AUTH_TOKEN');
-                    localStorage.removeItem('AUTH_USER_ID');
+                    localStorage.removeItem('CANTINAWEB_AUTH_TOKEN');
+                    localStorage.removeItem('CANTINAWEB_AUTH_USER_ID');
                     setAuthError(true);
                     setPermissions([]);
                     setIsAdmin(false);

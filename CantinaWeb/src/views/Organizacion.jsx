@@ -50,7 +50,7 @@ export default function Organizacion() {
     // filtros aplicados
     const [filtrosAplicados, setFiltrosAplicados] = useState(() => ({ ...FILTROS_ORGANIZACION_INICIALES }));
     // Obtener el token de autenticación
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     //funcion para obtener las organizaciones
     const fetchOrganizacion = useCallback(async (page = 1, filtros = filtrosAplicados) => {

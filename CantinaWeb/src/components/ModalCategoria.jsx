@@ -17,7 +17,7 @@ export default function ModalCategoria({ onClose, modo, categoria = {}, refresca
     const { user } = useAuth({ middleware: 'auth' });
     const esAdminSistema = Number(user?.rol_id) === 1;
 
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     // Solo el Administrador de Sistema elige organización al crear.
     useEffect(() => {

@@ -59,7 +59,7 @@ const IconUser = () => (
 // ─── Componente principal ───────────────────────────────────────────
 export default function VentasRapidas() {
     const { user } = useAuth({ middleware: 'auth' });
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const searchInputRef = useRef(null);
 
     // ─── Estados de organización / sucursal de venta ───────────────

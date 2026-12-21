@@ -28,7 +28,7 @@ export default function ModalTransaccion({ onClose, modo, transaccionDetalle = {
     const [errores, setErrores] = useState({});
     const [isSaving, setIsSaving] = useState(false);
 
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     //Para que el cursor inicie en el campo codigo de barras
     const codigoBarrasRef = useRef(null);

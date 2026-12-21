@@ -71,7 +71,7 @@ export default function Ventas() {
     const [modalMode, setModalMode] = useState('crear');
 
     // Obtener el token de autenticación
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     const openModal = (modo, ventaSeleccionado = {}) => {
         setModalMode(modo);

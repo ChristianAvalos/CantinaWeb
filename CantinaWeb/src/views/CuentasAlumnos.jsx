@@ -50,7 +50,7 @@ const formatearFechaHora = (valor) => {
 };
 
 export default function CuentasAlumnos() {
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
 
     const [alumnos, setAlumnos] = useState([]);

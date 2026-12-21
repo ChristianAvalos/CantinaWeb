@@ -5,7 +5,7 @@ import clienteAxios from "../config/axios";
 const ModalRolPermisos = ({ roleId, onClose, refrescarRoles }) => {
     const [permissions, setPermissions] = useState([]);
     const [rolePermissions, setRolePermissions] = useState([]);
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     useEffect(() => {
         clienteAxios.get(`/api/roles/${roleId}/permisos`, {

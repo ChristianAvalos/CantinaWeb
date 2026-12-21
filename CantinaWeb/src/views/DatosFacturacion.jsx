@@ -14,7 +14,7 @@ import { useAuth } from '../hooks/useAuth';
  * elige a mano.
  */
 export default function DatosFacturacion() {
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const [registros, setRegistros] = useState([]);
     const [vigente, setVigente] = useState(null);
     const [cargando, setCargando] = useState(true);

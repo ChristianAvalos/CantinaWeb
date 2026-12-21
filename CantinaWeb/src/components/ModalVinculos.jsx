@@ -25,7 +25,7 @@ const ACCESO_INICIAL = {
  * un hijo y no las de otro.
  */
 export default function ModalVinculos({ alumno, onClose }) {
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
 
     const [vinculos, setVinculos] = useState([]);

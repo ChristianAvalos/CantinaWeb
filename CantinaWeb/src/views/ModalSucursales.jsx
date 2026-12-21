@@ -9,7 +9,7 @@ import AlertaModal from "../components/AlertaModal";
  * Los candados del backend impiden borrar sucursales con stock/usuarios/transacciones.
  */
 export default function ModalSucursales({ organizacion, onClose }) {
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const [sucursales, setSucursales] = useState([]);
     const [form, setForm] = useState({ id: null, nombre: '', establecimiento: '001', punto_expedicion: '001', direccion: '', telefono: '' });
     const [guardando, setGuardando] = useState(false);

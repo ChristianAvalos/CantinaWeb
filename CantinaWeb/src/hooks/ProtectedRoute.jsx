@@ -4,7 +4,7 @@ import useAuthPermisos from "./useAuthPermisos";
 import clienteAxios from "../config/axios";
 
 const ProtectedRoute = ({ permission, adminOnly = false, children }) => {
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const [userRole, setUserRole] = useState(null);
     // El portal de familias tiene su propio layout: nunca debe caer en el backoffice.
     const [esFamilia, setEsFamilia] = useState(false);

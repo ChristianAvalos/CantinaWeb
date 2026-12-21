@@ -5,7 +5,7 @@ function UserReport() {
     const [users, setUsers] = useState([]);
     const [searchTerm, setSearchTerm] = useState(''); 
     //obtengo el token
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     useEffect(() => {
         clienteAxios.get('/api/reporte/usuarios', {

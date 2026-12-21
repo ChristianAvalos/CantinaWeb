@@ -69,7 +69,7 @@ export default function PrecioVenta() {
     const [modalMode, setModalMode] = useState('crear');
 
     // Obtener el token de autenticación
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     const openModal = (modo, precioVentaSeleccionado = {}) => {
         setModalMode(modo);
@@ -112,7 +112,7 @@ export default function PrecioVenta() {
 
 
     const obtenerPreciosVenta = async (page = 1, filtros = {}) => {
-        const token = localStorage.getItem('AUTH_TOKEN');
+        const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
         const params = new URLSearchParams({ page });
 
         // Search va como query param directo

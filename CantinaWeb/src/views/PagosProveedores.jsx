@@ -73,7 +73,7 @@ export default function PagosProveedores() {
     const [accionConfirmadaModal, setAccionConfirmadaModal] = useState(null);
     const [cuotaSeleccionada, setCuotaSeleccionada] = useState(null);
 
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     const fetchCuotas = useCallback(async (page = 1, filtros = filtrosAplicados) => {
         try {

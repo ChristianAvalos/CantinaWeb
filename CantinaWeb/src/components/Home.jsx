@@ -66,7 +66,7 @@ export default function Home() {
     // Resumen de ventas/compras y cuotas pendientes del mes
     const cargarResumen = async (mes = mesSeleccionado) => {
         try {
-            const token = localStorage.getItem('AUTH_TOKEN');
+            const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
             const { data } = await clienteAxios.get('/api/transacciones/grafico', {
                 params: { mes },
                 headers: {

@@ -7,7 +7,7 @@ export default function ModalRol({ onClose, modo, rol = {}, refrescarRoles }) {
     const [errores, setErrores] = useState({});
     const nombreRef = useRef(null);
     // Obtener el token de autenticación
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     // Enfocar el campo de nombre al abrir el modal
     useEffect(() => {
         if (nombreRef.current) {

@@ -83,7 +83,7 @@ export default function Personas() {
     const [personaVinculos, setPersonaVinculos] = useState(null);
 
     // Obtener el token de autenticación
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     const openModal = (modo, personaSeleccionado = {}) => {
         setModalMode(modo);

@@ -34,7 +34,7 @@ const desdeRegistro = (registro) => ({
 });
 
 export default function ModalDatosFacturacion({ registro, idOrganizacion = '', onClose, refrescar }) {
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const esEdicion = Boolean(registro?.id);
 
     const [form, setForm] = useState(() => (esEdicion ? desdeRegistro(registro) : { ...vacio }));

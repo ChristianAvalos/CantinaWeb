@@ -305,7 +305,7 @@ export default function ModalTransaccion({ onClose, modo, setModo, transaccion =
         }
     };
 
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const personaEsAlumno = esTipoAlumno(personaSeleccionada.tipoPersona);
     const etiquetaPersona = tipoTransaccion === 'compra'
         ? 'Proveedor'

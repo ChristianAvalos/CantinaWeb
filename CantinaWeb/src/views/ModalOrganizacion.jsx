@@ -26,7 +26,7 @@ export default function ModalOrganizacion({ onClose, modo, refrescarOrganizacion
     const [eliminarImagen, setEliminarImagen] = useState(false);
     const nombreRef = useRef(null);
     // Obtener el token de autenticación
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     // El RUC se compone de la base (lo que se escribe) + el dígito verificador
     // calculado (módulo 11), igual que en Personas.

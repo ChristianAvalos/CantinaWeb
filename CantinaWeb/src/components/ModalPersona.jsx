@@ -76,7 +76,7 @@ export default function ModalPersona({
         if (!esAdminSistema) {
             return;
         }
-        const token = localStorage.getItem('AUTH_TOKEN');
+        const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
         clienteAxios.get('api/organizacion?all=true', { headers: { Authorization: `Bearer ${token}` } })
             .then(({ data }) => setOrganizaciones(Array.isArray(data) ? data : []))
             .catch(() => setOrganizaciones([]));
@@ -151,7 +151,7 @@ export default function ModalPersona({
         setForm({ ...form, id_tipo_documento: e.target.value, documento: '' });
     };
 
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     // Enfocar el primer campo visible: el tipo de persona (o el nombre si el
     // combo está oculto, como en el POS).

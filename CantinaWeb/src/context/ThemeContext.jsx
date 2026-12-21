@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { degradadoDesdeColor } from '../helpers/coloresIconos';
 
-const AUTH_USER_ID_KEY = 'AUTH_USER_ID';
+const AUTH_USER_ID_KEY = 'CANTINAWEB_AUTH_USER_ID';
 const GLOBAL_THEME_KEY = 'G360_THEME_GLOBAL';
 const GLOBAL_PANEL_COLOR_KEY = 'G360_PANELCOLOR_GLOBAL';
 const GLOBAL_ICON_MODE_KEY = 'G360_ICONMODE_GLOBAL';

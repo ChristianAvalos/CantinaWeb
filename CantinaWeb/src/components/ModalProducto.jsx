@@ -38,7 +38,7 @@ export default function ModalProducto({ onClose, modo, producto = {}, refrescarP
     const [errores, setErrores] = useState({});
 
 
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     //Para que el cursor inicie en el campo codigo de barras
     const codigoBarrasRef = useRef(null);
     // Los datos por defecto y la carga del producto se aplican UNA sola vez por

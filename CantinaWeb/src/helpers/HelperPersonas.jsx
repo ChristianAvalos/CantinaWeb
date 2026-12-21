@@ -3,7 +3,7 @@ import clienteAxios from "../config/axios";
 export const obtenerPersonas = async (page = 1,search = '',mes = '') => {
     try {
         // Obtener el token de autenticación
-        const token = localStorage.getItem('AUTH_TOKEN'); 
+        const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN'); 
         
         
         // Realizar la solicitud a la API

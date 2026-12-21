@@ -45,7 +45,7 @@ export default function Roles() {
     // filtros aplicados
     const [filtrosAplicados, setFiltrosAplicados] = useState(() => ({ ...FILTROS_ROLES_INICIALES }));
     // Obtener el token de autenticación
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     //funcion para obtener los roles
     const fetchRoles = useCallback(async (page = 1, filtros = filtrosAplicados) => {

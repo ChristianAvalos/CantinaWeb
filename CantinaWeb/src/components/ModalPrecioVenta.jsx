@@ -45,7 +45,7 @@ export default function ModalPrecioVenta({
     const organizacionPredeterminadaRef = useRef(false);
     const formularioSincronizadoRef = useRef(false);
 
-    const token = localStorage.getItem("AUTH_TOKEN");
+    const token = localStorage.getItem("CANTINAWEB_AUTH_TOKEN");
 
     // El Administrador de Sistema (o un usuario sin sucursal asignada) elige la
     // sucursal; el resto queda fijo en la suya, que es lo que valida el backend.

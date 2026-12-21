@@ -5,7 +5,7 @@ import { useEffect } from "react";
 export default function Error() {
     // Obtener el token de autenticación
     const navigate = useNavigate();
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     // Usar useEffect para redirigir después del renderizado
     useEffect(() => {
         if (!token) {

@@ -91,7 +91,7 @@ export default function Transacciones() {
     const [modalMode, setModalMode] = useState('crear');
 
     // Obtener el token de autenticación
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
     // Deriva el tipo de transacción a partir del movimiento (1=compra, 2=venta, 3=ajuste)
     const tipoDe = (t) => TIPO_POR_MOVIMIENTO[Number(t?.id_TipoMovimiento)] || '';

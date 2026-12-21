@@ -15,7 +15,7 @@ const esCuentaFamilia = (user) => user?.role?.name === 'Familia';
 
 export const useAuth = ({middleware,url}) =>{
 
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -26,8 +26,8 @@ export const useAuth = ({middleware,url}) =>{
     };
 
     const clearSession = () => {
-        localStorage.removeItem('AUTH_TOKEN');
-        localStorage.removeItem('AUTH_USER_ID');
+        localStorage.removeItem('CANTINAWEB_AUTH_TOKEN');
+        localStorage.removeItem('CANTINAWEB_AUTH_USER_ID');
         window.dispatchEvent(new Event('auth:userChanged'));
     };
 
@@ -50,9 +50,9 @@ export const useAuth = ({middleware,url}) =>{
     const login = async (datos,setErrores) =>{
         try {
             const {data} = await clienteAxios.post('/api/login',datos)
-            localStorage.setItem('AUTH_TOKEN',data.token);
+            localStorage.setItem('CANTINAWEB_AUTH_TOKEN',data.token);
             if (data?.user?.id != null) {
-                localStorage.setItem('AUTH_USER_ID', String(data.user.id));
+                localStorage.setItem('CANTINAWEB_AUTH_USER_ID', String(data.user.id));
                 window.dispatchEvent(new Event('auth:userChanged'));
             }
             setErrores([]);
@@ -73,9 +73,9 @@ export const useAuth = ({middleware,url}) =>{
     const registro = async (datos,setErrores)=>{
         try {
             const {data} = await clienteAxios.post('/api/registro',datos)
-            localStorage.setItem('AUTH_TOKEN',data.token)
+            localStorage.setItem('CANTINAWEB_AUTH_TOKEN',data.token)
             if (data?.user?.id != null) {
-                localStorage.setItem('AUTH_USER_ID', String(data.user.id));
+                localStorage.setItem('CANTINAWEB_AUTH_USER_ID', String(data.user.id));
                 window.dispatchEvent(new Event('auth:userChanged'));
             }
             setErrores([])
@@ -125,7 +125,7 @@ export const useAuth = ({middleware,url}) =>{
 
     useEffect(() => {
         if (user?.id != null) {
-            localStorage.setItem('AUTH_USER_ID', String(user.id));
+            localStorage.setItem('CANTINAWEB_AUTH_USER_ID', String(user.id));
             window.dispatchEvent(new Event('auth:userChanged'));
         }
     }, [user?.id]);

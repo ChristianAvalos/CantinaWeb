@@ -8,7 +8,7 @@ import clienteAxios from "../config/axios";
  */
 export const obtenerMovimientoHistorial = async (page = 1, filtros = {}) => {
     try {
-        const token = localStorage.getItem('AUTH_TOKEN');
+        const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
         const { data } = await clienteAxios.get('api/movimiento_historial', {
             params: { page, ...filtros },

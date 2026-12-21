@@ -40,7 +40,7 @@ const ChangePasswordModal = ({ isOpen, onClose, obligatorio = false }) => {
     // La sesión se mantiene: al cambiar la contraseña solo se refresca el usuario.
     const { mutate } = useAuth({ middleware: 'auth' })
     // Obtener el token de autenticación
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
     const fortaleza = evaluarPassword(newPassword);
 
 

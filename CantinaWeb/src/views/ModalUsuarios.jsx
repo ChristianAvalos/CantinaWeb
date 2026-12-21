@@ -15,7 +15,7 @@ export default function ModalUsuarios({ onClose, modo, usuario = {}, refrescarUs
     const [errores, setErrores] = useState({});
     const [isSubmitting, setIsSubmitting] = useState(false);
     // Obtener el token de autenticación
-    const token = localStorage.getItem('AUTH_TOKEN');
+    const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
 
     const nombreRef = useRef(null);

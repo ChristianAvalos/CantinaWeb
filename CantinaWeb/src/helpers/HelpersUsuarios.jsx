@@ -3,7 +3,7 @@ import clienteAxios from "../config/axios";
 // Obtener todos los contadores del dashboard en un solo endpoint
 export const obtenerContadoresDashboard = async () => {
     try {
-        const token = localStorage.getItem('AUTH_TOKEN');
+        const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN');
 
         const { data } = await clienteAxios.get('api/dashboard/contadores', {
             headers: {
@@ -21,7 +21,7 @@ export const obtenerContadoresDashboard = async () => {
 export const obtenerUsuarios = async (page = 1,search = '') => {
     try {
         // Obtener el token de autenticación
-        const token = localStorage.getItem('AUTH_TOKEN'); 
+        const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN'); 
         
         
         // Realizar la solicitud a la API
@@ -41,7 +41,7 @@ export const obtenerUsuarios = async (page = 1,search = '') => {
 export const obtenerRoles = async (page = 1,search = '') => {
     try {
         // Obtener el token de autenticación
-        const token = localStorage.getItem('AUTH_TOKEN'); 
+        const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN'); 
         
         
         // Realizar la solicitud a la API
@@ -62,7 +62,7 @@ export const obtenerRoles = async (page = 1,search = '') => {
 export const obtenerCategorias = async (page = 1,search = '') => {
     try {
         // Obtener el token de autenticación
-        const token = localStorage.getItem('AUTH_TOKEN'); 
+        const token = localStorage.getItem('CANTINAWEB_AUTH_TOKEN'); 
         
         
         // Realizar la solicitud a la API
