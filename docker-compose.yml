@@ -30,7 +30,9 @@ services:
       context: ./CantinaWeb
       args:
         # VITE_* se incrustan en el build: si se cambian, hay que reconstruir.
-        VITE_API_URL: ${VITE_API_URL:-http://localhost:8005}
+        # Se usa `-` (no `:-`) para que un VITE_API_URL vacío en .env sea válido
+        # y el frontend use el mismo origen que la web (http y https).
+        VITE_API_URL: ${VITE_API_URL-http://localhost:8005}
         VITE_BASE_PATH: ${VITE_BASE_PATH:-/}
     container_name: react-app-CantinaWeb
     ports:

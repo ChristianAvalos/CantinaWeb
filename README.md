@@ -18,6 +18,13 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
+La primera vez, con la base de datos vacía, hay que crear las tablas y los
+datos iniciales:
+
+```bash
+docker compose exec backend php artisan migrate --seed --force
+```
+
 El `.env` de la raíz (CantinaWeb) es solo para `docker compose` (puertos,
 rutas y credenciales de la base). El backend **no requiere** que crees
 `CantinaWeb-Laravel/.env` en el servidor: si falta, la imagen lo genera a
@@ -48,9 +55,15 @@ prefijo. En el `.env` de la raíz:
 
 ```env
 APP_URL=http://165.227.99.27/cantinaWeb
-VITE_API_URL=http://165.227.99.27/cantinaWeb
+VITE_API_URL=
 VITE_BASE_PATH=/cantinaWeb/
 ```
+
+Con `VITE_API_URL` vacía, el frontend llama a la API en el mismo origen bajo
+`/cantinaWeb/api` (sirve igual con http que con https, sin reconstruir si
+cambiás de protocolo o dominio). Si preferís una URL absoluta, poné por
+ejemplo `VITE_API_URL=http://165.227.99.27/cantinaWeb`; en ese caso hay que
+reconstruir el frontend si cambiás el dominio o pasás a https.
 
 ```bash
 docker compose up -d --build frontend
