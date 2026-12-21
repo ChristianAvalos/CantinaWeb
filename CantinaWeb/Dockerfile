@@ -4,6 +4,11 @@ FROM node:20-bookworm-slim AS build
 WORKDIR /app
 COPY . .
 
+ARG VITE_API_URL=http://localhost:8005
+ARG VITE_BASE_PATH=/
+ENV VITE_API_URL=$VITE_API_URL
+ENV VITE_BASE_PATH=$VITE_BASE_PATH
+
 RUN npm install
 RUN npm run build
 

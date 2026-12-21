@@ -38,7 +38,7 @@ function withSuspense(element) {
 }
 
 
-const router = createBrowserRouter ([
+const rutas = [
     {
         path: '/',
         element:  <Layout/>,
@@ -247,6 +247,11 @@ const router = createBrowserRouter ([
         element: withSuspense(<ErrorEstadoUsuario/>),
         errorElement: <RouteError/>
     }
-])
+]
+
+// Vite expone el `base` (VITE_BASE_PATH) en BASE_URL, siempre con "/" final
+// (ej. "/cantinaWeb/"); el router espera el basename sin barra final.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+const router = createBrowserRouter(rutas, { basename })
 
 export default router

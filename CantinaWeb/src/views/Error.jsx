@@ -10,10 +10,9 @@ export default function Error() {
       <Player
         autoplay
         loop
-        src="/img/AnimacionRobto.json" 
+        src={`${import.meta.env.BASE_URL}img/AnimacionRobto.json`} 
         style={{ height: '250px', width: '250px' }}
       />
     </div>
   )
 }
-

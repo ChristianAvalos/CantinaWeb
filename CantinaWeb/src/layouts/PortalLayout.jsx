@@ -44,7 +44,7 @@ export default function PortalLayout() {
             <header className="bg-slate-900 text-white shadow-lg">
                 <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
                     <div className="flex items-center gap-3">
-                        <img src="/img/Logo Institucional.png" alt="Logo" className="h-10 w-10 rounded-full bg-white p-1" />
+                        <img src={`${import.meta.env.BASE_URL}img/Logo Institucional.png`} alt="Logo" className="h-10 w-10 rounded-full bg-white p-1" />
                         <div>
                             <p className="text-xs uppercase tracking-widest text-slate-400">CantinaWeb</p>
                             <h1 className="text-lg font-bold leading-tight">Portal de familias</h1>

@@ -6,7 +6,7 @@ export default function InicioUsuarios() {
             <Player
                 autoplay
                 loop
-                src="/img/RobotSaludando.json" 
+                src={`${import.meta.env.BASE_URL}img/RobotSaludando.json`} 
                 style={{ height: '300px', width: '300px' }}
             />
 

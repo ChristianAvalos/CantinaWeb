@@ -12,7 +12,10 @@ class TrustProxies extends Middleware
      *
      * @var array<int, string>|string|null
      */
-    protected $proxies;
+    // El backend vive detrás del nginx del host (o de Caddy), que puede publicar
+    // los contenedores solo en 127.0.0.1. Confiar en el proxy permite obtener la
+    // IP real y detectar https (X-Forwarded-Proto) cuando se sirve bajo un subpath.
+    protected $proxies = '*';
 
     /**
      * The headers that should be used to detect proxies.

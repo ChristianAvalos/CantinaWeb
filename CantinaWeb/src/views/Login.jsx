@@ -38,7 +38,7 @@ export default function Login() {
 
             <div className="bg-white shadow-lg rounded-2xl px-8 py-10 w-full max-w-md">
                 <div className="flex justify-center">
-                    <img src="/img/Logo Institucional.png" alt="Logo" className="w-24 mb-4" />
+                    <img src={`${import.meta.env.BASE_URL}img/Logo Institucional.png`} alt="Logo" className="w-24 mb-4" />
                 </div>
 
                 <h1 className="text-3xl font-bold text-center mb-2 text-slate-900">Iniciar sesión</h1>

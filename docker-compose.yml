@@ -10,6 +10,8 @@ services:
     volumes:
       - productos_imagenes:/var/www/html/public/img
     environment:
+      - APP_NAME=CantinaWeb
+      - APP_URL=${APP_URL:-http://localhost:8005}
       - DB_CONNECTION=pgsql
       - DB_HOST=db_postgres
       - DB_PORT=5432
@@ -24,7 +26,12 @@ services:
 
 ##  Frontend: React (con Apache sirviendo los archivos estáticos)
   frontend:
-    build: ./CantinaWeb
+    build:
+      context: ./CantinaWeb
+      args:
+        # VITE_* se incrustan en el build: si se cambian, hay que reconstruir.
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8005}
+        VITE_BASE_PATH: ${VITE_BASE_PATH:-/}
     container_name: react-app-CantinaWeb
     ports:
       - "3005:3000"

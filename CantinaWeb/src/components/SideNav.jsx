@@ -180,14 +180,14 @@ export default function SideNav() {
 
               <Link to="/" className="flex justify-center">
                 <img
-                  src="/img/Logo Institucional.png"
+                  src={`${import.meta.env.BASE_URL}img/Logo Institucional.png`}
                   alt="CDSystem"
                   className="mb-4 h-24 w-24 rounded-full bg-slate-50 object-contain p-2 shadow-sm"
                 />
               </Link>
             ) : (
               <img
-                src="/img/Logo Institucional.png"
+                src={`${import.meta.env.BASE_URL}img/Logo Institucional.png`}
                 alt="CDSystem"
                 className="h-24 w-24 rounded-full bg-white object-contain p-2 shadow-sm"
               />
