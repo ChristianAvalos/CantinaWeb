@@ -64,8 +64,8 @@ export default function ModalComprobante({ datos, modo = 'cobro', anulada = fals
                 </div>
 
                 {/* Vista previa del ticket */}
-                <div className="flex-1 overflow-auto bg-slate-100 p-4">
-                    <div className="mx-auto w-fit bg-white shadow-md ring-1 ring-gray-200">
+                <div className="flex-1 overflow-auto bg-slate-100 p-2 sm:p-4">
+                    <div className="mx-auto w-full max-w-[76mm] bg-white shadow-md ring-1 ring-gray-200">
                         {/* El HTML incluye su propio <style>; así la previsualización es
                             idéntica a lo que se envía a la impresora. */}
                         <div dangerouslySetInnerHTML={{ __html: html }} />

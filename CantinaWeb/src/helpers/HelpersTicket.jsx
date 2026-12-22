@@ -27,7 +27,7 @@ const fmtCant = (valor) => {
 const fmtDoc = (valor) => (valor ? formatearMiles(String(valor)) : '');
 
 const CSS_TICKET = `
-    .ct-ticket{width:72mm;margin:0 auto;padding:2mm 2mm 5mm;background:#fff;color:#000;
+    .ct-ticket{width:76mm;max-width:100%;box-sizing:border-box;margin:0 auto;padding:2mm 2mm 5mm;background:#fff;color:#000;
         font-family:'Lucida Console',Monaco,'Courier New',monospace;font-size:11px;line-height:1.42;}
     .ct-center{text-align:center;}
     .ct-right{text-align:right;}

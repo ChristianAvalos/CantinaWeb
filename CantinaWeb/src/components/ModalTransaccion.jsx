@@ -1547,9 +1547,9 @@ export default function ModalTransaccion({ onClose, modo, setModo, transaccion =
                             )}
                         </div>
 
-                        <div className="mt-2 overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
-                            <table className="min-w-full">
-                                <thead>
+                        <div className="mt-2 overflow-hidden rounded-xl border border-gray-200 shadow-sm sm:overflow-x-auto">
+                            <table className="block min-w-full sm:table">
+                                <thead className="hidden sm:table-header-group">
                                     <tr className="bg-gray-50">
                                         <th className="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Lote</th>
                                         <th className="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Código de barra</th>
@@ -1561,18 +1561,40 @@ export default function ModalTransaccion({ onClose, modo, setModo, transaccion =
                                         <th className="px-3 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">Acciones</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-gray-100">
+                                <tbody className="block divide-y-0 sm:table-row-group sm:divide-y sm:divide-gray-100">
                                     {transaccionDetalle && transaccionDetalle.length > 0 ? (
                                         transaccionDetalle.map((detalle, id) => (
-                                            <tr key={id} className="transition-colors hover:bg-blue-50/50">
-                                                <td className="px-3 py-3 text-sm text-gray-700">{detalle?.lote || '—'}</td>
-                                                <td className="px-3 py-3 text-sm text-gray-600">{detalle?.producto?.codigo_barras}</td>
-                                                <td className="px-3 py-3 text-sm font-medium text-gray-900">{detalle?.producto?.nombre}</td>
-                                                <td className="px-3 py-3 text-right text-sm tabular-nums text-gray-700">{formatearMiles(Number(detalle?.cantidad))}</td>
-                                                <td className="px-3 py-3 text-right text-sm tabular-nums text-gray-700">{formatearGuarani(detalle?.precio_unitario)}</td>
-                                                <td className="px-3 py-3 text-sm text-gray-600">{detalle?.fecha_vencimiento || 'Sin fecha'}</td>
-                                                <td className="px-3 py-3 text-right text-sm font-semibold tabular-nums text-gray-900">{formatearGuarani(detalle?.subtotal)}</td>
-                                                <td className="px-3 py-3">
+                                            <tr key={id} className="mb-3 block rounded-xl border border-slate-200 bg-white p-3 transition-colors last:mb-0 hover:bg-blue-50/50 sm:mb-0 sm:table-row sm:rounded-none sm:border-0 sm:p-0">
+                                                <td className="flex items-start justify-between gap-3 py-1.5 text-sm sm:table-cell sm:px-3 sm:py-3">
+                                                    <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400 sm:hidden">Lote</span>
+                                                    <span className="min-w-0 break-words text-gray-700">{detalle?.lote || '—'}</span>
+                                                </td>
+                                                <td className="flex items-start justify-between gap-3 py-1.5 text-sm sm:table-cell sm:px-3 sm:py-3">
+                                                    <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400 sm:hidden">Código de barra</span>
+                                                    <span className="min-w-0 break-words text-gray-600">{detalle?.producto?.codigo_barras}</span>
+                                                </td>
+                                                <td className="flex items-start justify-between gap-3 py-1.5 text-sm sm:table-cell sm:px-3 sm:py-3">
+                                                    <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400 sm:hidden">Producto</span>
+                                                    <span className="min-w-0 break-words text-right font-medium text-gray-900 sm:text-left">{detalle?.producto?.nombre}</span>
+                                                </td>
+                                                <td className="flex items-start justify-between gap-3 py-1.5 text-sm sm:table-cell sm:px-3 sm:py-3">
+                                                    <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400 sm:hidden">Cantidad</span>
+                                                    <span className="tabular-nums text-gray-700 sm:text-right">{formatearMiles(Number(detalle?.cantidad))}</span>
+                                                </td>
+                                                <td className="flex items-start justify-between gap-3 py-1.5 text-sm sm:table-cell sm:px-3 sm:py-3">
+                                                    <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400 sm:hidden">Precio unitario</span>
+                                                    <span className="tabular-nums text-gray-700 sm:text-right">{formatearGuarani(detalle?.precio_unitario)}</span>
+                                                </td>
+                                                <td className="flex items-start justify-between gap-3 py-1.5 text-sm sm:table-cell sm:px-3 sm:py-3">
+                                                    <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400 sm:hidden">Vencimiento</span>
+                                                    <span className="min-w-0 break-words text-gray-600">{detalle?.fecha_vencimiento || 'Sin fecha'}</span>
+                                                </td>
+                                                <td className="flex items-start justify-between gap-3 py-1.5 text-sm sm:table-cell sm:px-3 sm:py-3">
+                                                    <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400 sm:hidden">Sub total</span>
+                                                    <span className="font-semibold tabular-nums text-slate-900 sm:text-right">{formatearGuarani(detalle?.subtotal)}</span>
+                                                </td>
+                                                <td className="flex items-center justify-between gap-3 py-1.5 sm:table-cell sm:px-3 sm:py-3">
+                                                    <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-400 sm:hidden">Acciones</span>
                                                     {esBloqueado ? (
                                                         <span className="text-gray-400">—</span>
                                                     ) : (
@@ -1609,8 +1631,8 @@ export default function ModalTransaccion({ onClose, modo, setModo, transaccion =
                                             </tr>
                                         ))
                                     ) : (
-                                        <tr>
-                                            <td colSpan={8} className="px-3 py-10 text-center text-sm text-gray-400">
+                                        <tr className="block sm:table-row">
+                                            <td colSpan={8} className="block px-3 py-10 text-center text-sm text-gray-400 sm:table-cell">
                                                 No hay detalles cargados.
                                             </td>
                                         </tr>
